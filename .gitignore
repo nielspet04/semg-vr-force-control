@@ -72,3 +72,7 @@ Thumbs.db
 *.synctex.gz
 *.toc
 /writing/build/
+
+# Local institutional reference PDFs migrated from the thesis workspace
+/docs/local-reference/*
+!/docs/local-reference/README.md

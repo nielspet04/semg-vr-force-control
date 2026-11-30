@@ -2,20 +2,20 @@
 
 | Need | Start here |
 | --- | --- |
-| Install and open the project | [Setup](setup.md) |
-| Understand the components | [Architecture](architecture.md) |
-| Import the previous thesis implementation | [Baseline handover](baseline-handover.md) |
-| Handle files, participants, and backups | [Data management](data-management.md) |
-| Understand stream fields and units | [Data dictionary](data-dictionary.md) |
-| Reproduce an experiment | [Reproducibility](reproducibility.md) |
+| Understand the migration and local-only files | [Migration inventory](migration/README.md) |
+| Find the assignment and editable earlier layout | [Assignment documents](assignment/README.md) |
+| Follow the current technical direction | [Hand-dynamometer pipeline plan](planning/hand-dynamometer-pipeline-plan.md) |
+| Load the baseline CNN and check its provenance | [Model loading](../src/semg_vr/models/README.md), [model card](../models/baseline-cnn.md), [source register](third-party.md) |
+| Consult historical timeline/source | [Imported planning material](planning/imported-materials.md) |
 | Choose the next task | [Roadmap](planning/roadmap.md) |
 | Find equipment and integration checks | [Hardware](hardware/README.md) |
 | Prepare calibration | [Calibration draft](protocols/calibration.md) |
-| Plan and run a study | [Study design](study/design.md), [session checklist](study/session-checklist.md) |
-| Define the analysis before looking at outcomes | [Analysis plan](study/analysis-plan.md) |
+| Plan a study | [Study design](study/design.md), [session checklist](study/session-checklist.md) |
+| Define analysis before outcomes | [Analysis plan](study/analysis-plan.md) |
 | Track ethics preparation | [Ethics](ethics/README.md) |
-| Understand an architectural choice | [Decisions](decisions/README.md) |
-| Check imported code permissions | [Third-party register](third-party.md) |
-| Find writing and literature | [Writing](../writing/README.md), [literature](../literature/README.md) |
+| Record a technical choice | [Decisions](decisions/README.md) |
+| Find university instructions | [Local reference material](local-reference/README.md) |
+| Prepare the midterm | [Preparation checklist](../presentations/midterm/preparation.md) |
+| Find literature and writing | [Literature](../literature/README.md), [writing](../writing/README.md) |
 
-Documents marked **draft** are starting points, not approved procedures or claims about an implemented system. Record agreed changes and their dates. Store private operational details in approved storage, not in public notes.
+Drafts and historical concepts do not establish an implemented system or an approved protocol. Local PDFs/transcripts are ignored and do not accompany a Git clone. Do not recreate removed starter documentation merely to satisfy old links; add focused documentation when the actual implementation needs it.

@@ -12,7 +12,7 @@ Call the returned model with `training=False` during feature extraction.
 Filtering and channel ordering must match the baseline before calling it.
 
 The original requirements pin TensorFlow 2.12.0. Use Python 3.10 for this
-baseline, separately from newer Python environments used for the synthetic demo.
+baseline; the synthetic demo and its tests were removed during cleanup.
 To prepare a new environment from the repository root:
 
 ```powershell

@@ -1,0 +1,2 @@
+# Optional document-generation dependency; separate from runtime/ML dependencies.
+reportlab==4.4.9

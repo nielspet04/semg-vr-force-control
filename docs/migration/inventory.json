@@ -1,0 +1,166 @@
+{
+  "migration_date": "2026-11-30",
+  "source": "Previous Thesis workspace (preserved)",
+  "destination": "Documents/semg-vr-force-control",
+  "policy": "Public authored work and original notes tracked; research PDFs, university handouts, and raw transcripts local-only",
+  "entries": [
+    {
+      "source": "output/pdf/Description_of_the_assignment_revised.pdf",
+      "destination": "docs/assignment/assignment-description-revised.pdf",
+      "tracking": "tracked",
+      "action": "copied",
+      "sha256": "b4267cc8cdea0c2420f5040315c47d8c11c73cd5597a0d794a8240309abf988d",
+      "reason": "Revised authored assignment; retained without claiming formal submission"
+    },
+    {
+      "source": "assignment-description/main.tex",
+      "destination": "docs/assignment/layout-draft.tex",
+      "tracking": "tracked",
+      "action": "copied",
+      "sha256": "abe52924377652008f77abcbfd68e5441f9a28bd0045faa566065dde843b5523",
+      "reason": "Editable earlier one-page layout; not the source of the revised PDF"
+    },
+    {
+      "source": "assignment-description/gantt-chart.pdf",
+      "destination": "docs/planning/gantt-chart.pdf",
+      "tracking": "tracked",
+      "action": "copied",
+      "sha256": "f48338de65241453da9301d837998bfdad4f2670bd6e76b94d270f5b05a3fcbe",
+      "reason": "One retained copy of historical authored timeline"
+    },
+    {
+      "source": "calibration-process-poster.pdf",
+      "destination": "presentations/poster/calibration-process-poster.pdf",
+      "tracking": "tracked",
+      "action": "copied",
+      "sha256": "67f03d64bb4e0e25e289cd74d496040d9e143a8e5923fdc77ca219e7c7e10fee",
+      "reason": "Historical calibration concept, explicitly a draft"
+    },
+    {
+      "source": "1-Master_Thesis.pdf",
+      "destination": "literature/pdfs/berx-klaver-2026-emg-force-prediction.pdf",
+      "tracking": "ignored",
+      "action": "copied",
+      "sha256": "71db5bc94f2cc9167b84953f2b74fa1bef75e1fc63fffc162510a1acfbeafff1",
+      "reason": "Direct baseline thesis"
+    },
+    {
+      "source": "2-Master_Thesis.pdf",
+      "destination": "literature/pdfs/van-dooren-vansweevelt-2026-optical-occlusion.pdf",
+      "tracking": "ignored",
+      "action": "copied",
+      "sha256": "b7c4724fbb31489a6f2e90816fb2ad14808c8ea906fa6967dd44096b07c2ed88",
+      "reason": "Related multimodal recording and sensor-fusion thesis"
+    },
+    {
+      "source": "4-EMG2Pose 2.pdf",
+      "destination": "literature/pdfs/salter-2024-emg2pose.pdf",
+      "tracking": "ignored",
+      "action": "copied",
+      "sha256": "2d74df0d4c63aae7cc69053461df5d276218d53564a7a80000ef63a967a4bb35",
+      "reason": "Related hand-pose benchmark"
+    },
+    {
+      "source": "Literature/User_Training_With_Error_Augmentation_for_sEMG-Based_Gesture_Classification.pdf",
+      "destination": "literature/pdfs/bicer-2024-error-augmentation.pdf",
+      "tracking": "ignored",
+      "action": "copied",
+      "sha256": "ddf7ab3d423ee8b3964f273f03ecc488af81c9a3902989b13f5585919a7d7d04",
+      "reason": "Relevant feedback and user-training study"
+    },
+    {
+      "source": "docs/Midterm presentation instrcution.pdf",
+      "destination": "docs/local-reference/midterm-presentation-instructions.pdf",
+      "tracking": "ignored",
+      "action": "copied",
+      "sha256": "72cc7fdb338d1754864a42fc5238aacc04cd475fe41549a2260dfa6fa45fd2ae",
+      "reason": "University instructions for local consultation"
+    },
+    {
+      "source": "infosessie masterproef_presentatie_2026_2027_Sessie1.pdf",
+      "destination": "docs/local-reference/thesis-information-session-2026-2027.pdf",
+      "tracking": "ignored",
+      "action": "copied",
+      "sha256": "1ad59b499c344e1dc06b1032ae668939f97b37294d0e3c53b1337f8aa24ce745",
+      "reason": "University information-session slides for local consultation"
+    },
+    {
+      "source": "AI Transcription Notes.rtf",
+      "destination": "lab-notebook/private/transcripts/early-discussion.rtf",
+      "tracking": "ignored",
+      "action": "copied",
+      "sha256": "f8715053d4f9862396e1315ece29eeefa93a11c49f6d94c7c681168ee7f145a3",
+      "reason": "Private source transcript retained locally; not published"
+    },
+    {
+      "source": "meeting2 transcription.rtf",
+      "destination": "lab-notebook/private/transcripts/meeting-2.rtf",
+      "tracking": "ignored",
+      "action": "copied",
+      "sha256": "5d9338ad332e363a4a15e2f4ceb399de71bec89481488e7d872855352c20ef9e",
+      "reason": "Private source transcript retained locally; not published"
+    },
+    {
+      "source": "assignment-description/generate_gantt.py",
+      "destination": "docs/planning/generate_gantt.py",
+      "tracking": "tracked",
+      "action": "adapted",
+      "sha256": "3d03887a89d7348f4db03867110143ec543b4d7e19d112a74fcf65075ae567b6",
+      "reason": "Configurable ignored output and overwrite protection; original schedule preserved; June label aligned inside the page"
+    },
+    {
+      "source": "output/pdf/make_calibration_poster.py",
+      "destination": "presentations/poster/generate_calibration_poster.py",
+      "tracking": "tracked",
+      "action": "adapted",
+      "sha256": "b48c85cce6b9eac8ffe08c1d1ba41ffc4a370fe47889b7ba17cddd74dca37397",
+      "reason": "Portable built-in fonts, explicit output, import-safe entry point, overwrite protection; historical wording preserved"
+    },
+    {
+      "source": "gantt-chart.pdf",
+      "destination": "docs/planning/gantt-chart.pdf",
+      "action": "duplicate-not-copied",
+      "sha256": "f48338de65241453da9301d837998bfdad4f2670bd6e76b94d270f5b05a3fcbe",
+      "reason": "Byte-identical copy already represented at destination"
+    },
+    {
+      "source": "output/pdf/calibration-process-poster.pdf",
+      "destination": "presentations/poster/calibration-process-poster.pdf",
+      "action": "duplicate-not-copied",
+      "sha256": "67f03d64bb4e0e25e289cd74d496040d9e143a8e5923fdc77ca219e7c7e10fee",
+      "reason": "Byte-identical copy already represented at destination"
+    },
+    {
+      "source": "hand-dynamometer-pipeline-plan.md",
+      "destination": "docs/planning/hand-dynamometer-pipeline-plan.md",
+      "action": "duplicate-not-copied",
+      "sha256": "569a2672294d80eac71d74dd624896fe0682345bb9a93067aa21686bca867125",
+      "reason": "Byte-identical copy already represented at destination"
+    },
+    {
+      "source": "Description_of_the_assignment (1).pdf",
+      "action": "left-in-source",
+      "reason": "Earlier non-revised assignment; revised document retained"
+    },
+    {
+      "source": "teams chat.rtfd",
+      "action": "left-in-source",
+      "reason": "Mixed correspondence/logistics/account details; only technical summary retained"
+    },
+    {
+      "source": "tmp/",
+      "action": "left-in-source",
+      "reason": "Temporary PDF extracts, previews, renders and scratch files"
+    },
+    {
+      "source": "assignment-description/gantt-chart-preview.png",
+      "action": "left-in-source",
+      "reason": "Preview duplicates the retained vector PDF"
+    },
+    {
+      "source": ".DS_Store",
+      "action": "left-in-source",
+      "reason": "Operating-system metadata"
+    }
+  ]
+}

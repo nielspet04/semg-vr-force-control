@@ -2,22 +2,20 @@
 
 Thesis workspace for **Training and Personalized Calibration for sEMG-Based Force Control in Virtual Reality**.
 
-Research focus: whether repeated practice with real-time feedback improves target-force control, and whether dynamometer-based personal calibration improves force prediction. This scaffold follows the local November 2026 assignment description; the original prediction pipeline and VR application still need to be imported.
+Research focus: whether repeated practice with real-time feedback improves target-force control, and whether dynamometer-based personal calibration improves force prediction. This scaffold follows the local November 2026 assignment description. A [frozen baseline CNN loader](src/semg_vr/models/README.md) is implemented; the complete original prediction pipeline and VR application still need to be imported.
 
 ## Start here
 
+The working checkout is `~/Documents/semg-vr-force-control`. The previous Thesis workspace is retained as an archive. See the [migration inventory](docs/migration/README.md) for selected imports, ignored local reference material, and exclusions.
+
 ```bash
-git clone https://github.com/nielspet04/semg-vr-force-control.git
-cd semg-vr-force-control
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
-python -m unittest discover -s tests -v
-python -m semg_vr.demo --config configs/demo.json --output results/demo-001
-code .
+cd ~/Documents/semg-vr-force-control
+open -a "Visual Studio Code" .
 ```
 
-Use Python 3.10 or newer (3.12 recommended). The demo uses only the Python standard library and synthetic signals: it checks the development workflow, **not** a working sEMG model, sensor connection, or VR implementation. It creates `samples.csv`, `metrics.json`, and `manifest.json` in an ignored run folder. See [setup](docs/setup.md) for Windows and VS Code help.
+Begin with the [pipeline plan](docs/planning/hand-dynamometer-pipeline-plan.md), [assignment documents](docs/assignment/README.md), [literature notes](literature/README.md), and [roadmap](docs/planning/roadmap.md). The previous synthetic demo/tests were removed in the repository cleanup; do not rely on old demo/install instructions as proof of a runnable pipeline. Python/VR implementation still needs importing. Legacy CI/editor tasks may still reference the removed starter code.
+
+For the optional migrated Gantt/poster generators, install `docs/requirements.txt` into a Python environment; see their adjacent guides. This does not install a working ML pipeline.
 
 ## Where things belong
 
@@ -45,7 +43,7 @@ templates/        Reusable paper, experiment, meeting, decision, and idea templa
 .vscode/          Shared editor tasks and debugger configuration
 ```
 
-[Documentation index](docs/README.md) · [First tasks](docs/planning/roadmap.md) · [Contribution guide](CONTRIBUTING.md) · [Data handling](docs/data-management.md)
+[Documentation index](docs/README.md) · [First tasks](docs/planning/roadmap.md) · [Contribution guide](CONTRIBUTING.md) · [Local reference policy](docs/local-reference/README.md)
 
 ## Everyday workflow
 
@@ -53,7 +51,7 @@ templates/        Reusable paper, experiment, meeting, decision, and idea templa
 2. Put reusable Python logic in `src/semg_vr/`; notebooks import it rather than copy it.
 3. Before a run, copy a configuration, assign an experiment ID, and record the plan. Keep generated files in a new `results/<run-id>/` folder.
 4. Link run IDs and paper citation keys in lab notes, decisions, and thesis claims.
-5. Run the tests, inspect `git diff --cached`, commit selected files, push, and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+5. Run the checks relevant to the implemented files, inspect `git diff --cached`, commit selected files, push, and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Public repository boundary
 

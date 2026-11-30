@@ -1,6 +1,6 @@
 # Third-party source and permissions register
 
-No baseline implementation, SDK, paper PDF, dataset, or pretrained model is included in the initial scaffold. The Python demo uses the standard library. The build backend is setuptools. CI uses GitHub's checkout/setup-python actions pinned to reviewed revisions in the workflow.
+This register records the source and permission status of the integrated baseline CNN code and local weights. The weights remain ignored; see [the model card](../models/baseline-cnn.md) for their checksum and the verified loading environment.
 
 | Component / asset | Source URL | Revision / version | License / permission | Imported path | Notes |
 | --- | --- | --- | --- | --- | --- |
