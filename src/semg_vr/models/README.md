@@ -9,7 +9,8 @@ the original pass-through `MyMagnWarping` and `MyScaling` compatibility layers,
 selects `dense_8`, and freezes all weights. TensorFlow is imported on demand.
 Input batches have shape `(N, 8, 100, 1)`; output features have shape `(N, 1024)`.
 Call the returned model with `training=False` during feature extraction.
-Filtering and channel ordering must match the baseline before calling it.
+Filtering and channel ordering must match the baseline before calling it;
+see [the preprocessing contract and fixture](../processing/README.md).
 
 The original requirements pin TensorFlow 2.12.0. Use Python 3.10 for this
 baseline; the synthetic demo and its tests were removed during cleanup.

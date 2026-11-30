@@ -1,0 +1,66 @@
+{
+  "preprocessing_id": "sha256:618a6e3aa0d5aae20f056ecb6adffc53dcea41be2d17a869c4cc62c1a8e3cf0e",
+  "config": {
+    "schema_version": 1,
+    "implementation": "semg_vr.processing.baseline_biquad",
+    "implementation_sha256_lf": "a692560ca00a03ba305f152b0cc027cd924bd36cdfa1487735238acdb55e76c4",
+    "sampling_rate_hz": 500,
+    "sdk_channel_rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "input_units": "native_sdk_values_physical_units_unverified",
+    "processing_dtype": "float64",
+    "cnn_dtype": "float32",
+    "filters": [
+      {
+        "type": "highpass",
+        "frequency_hz": 4.5,
+        "q": 0.5,
+        "peak_gain_db": 0.0
+      },
+      {
+        "type": "notch",
+        "frequency_hz": 50.0,
+        "q": 4.0,
+        "peak_gain_db": 0.0
+      },
+      {
+        "type": "lowpass",
+        "frequency_hz": 100.0,
+        "q": 0.5,
+        "peak_gain_db": 0.0
+      }
+    ],
+    "filter_state": "zero_at_initialization_or_reset_continuous_between_uninterrupted_blocks",
+    "warmup_excluded_samples": 5000,
+    "window_samples": 100,
+    "hop_samples": 50,
+    "window_interval": "[start,end)",
+    "timestamp_domain": "session_relative_seconds"
+  },
+  "fixture": {
+    "file": "raw_filtered.csv",
+    "sample_count": 128,
+    "synthetic": true,
+    "sha256_lf": "28e48579b2ec25dc2a243efccdf08668874f5ebf6df72c168f0c21da6d6a6692",
+    "reference": "Original FilterTypes/BiquadMultiChan class definitions, executed directly from the local naviflame/utils.py AST",
+    "original_utils_sha256_lf": "0de33354817db0ecba1fec05ab6fd2509e65b3e6b6d2a87bebe30c1f9dd40bd8",
+    "initial_state": "All z1 and z2 values zero; no resets within fixture",
+    "chunk_boundaries": [
+      0,
+      37,
+      83,
+      128
+    ],
+    "float64_rtol": 1e-12,
+    "float64_atol": 1e-12,
+    "scope": "Startup transient for numerical conformance; all rows fall within the excluded 10-second warm-up, so none are valid training examples."
+  }
+}

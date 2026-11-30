@@ -20,8 +20,11 @@
 ## Inputs and outputs
 
 Input: preprocessed EMG batches `(N, 8, 100, 1)`. The plan interprets 100 samples
-as 200 ms at 500 Hz. Channel ordering, filtering and signal units still require
-reproduction from the baseline acquisition code.
+as 200 ms at 500 Hz. Baseline code review and the installed SDK descriptor
+confirm EMG rows `[0,1,2,3,4,5,6,7]` without reordering. The original filters
+and numerical fixture are documented in
+[the preprocessing guide](../src/semg_vr/processing/README.md). Physical input
+units, electrode mapping and real acquisition remain unverified.
 
 The original classifier has thirteen outputs. Force calibration uses only the
 1,024-dimensional output of `dense_8`; these features have no force units.

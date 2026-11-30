@@ -4,7 +4,7 @@
 
 This repository supports the thesis **Training and Personalized Calibration for sEMG-Based Force Control in Virtual Reality**. The two central questions concern learning through repeated practice with real-time feedback, and improved force prediction through personal dynamometer-based calibration.
 
-Selected materials from the previous Thesis archive are indexed in `docs/migration/README.md`. Research PDFs/university handouts and private transcripts are local-only and ignored. The repository contains an initial frozen baseline CNN loader (`src/semg_vr/models/frozen_cnn.py`); the original synthetic demo and tests were removed during cleanup. The complete original ML pipeline and VR application still need importing; folder names and draft protocols do not establish a working implementation or an approved study. Update this description when that changes.
+Selected materials from the previous Thesis archive are indexed in `docs/migration/README.md`. Research PDFs/university handouts and private transcripts are local-only and ignored. The repository contains an initial frozen baseline CNN loader (`src/semg_vr/models/frozen_cnn.py`) and the baseline biquad filters with a synthetic conformance fixture (`src/semg_vr/processing/baseline_biquad.py`, `tests/test_baseline_preprocessing.py`). The original synthetic demo and its tests were removed during cleanup. The complete original ML pipeline and VR application still need importing; folder names and draft protocols do not establish a working implementation or an approved study. Update this description when that changes.
 
 ## Find context without scanning everything
 
@@ -60,7 +60,7 @@ Avoid recursive full-workspace listings and bulk reads of papers, transcripts, d
 
 ## Commands and verification
 
-The original demo and tests were removed during cleanup. The commands below describe the earlier scaffold and apply only if the corresponding implementation is reintroduced. Do not report the old CI configuration as passing/current evidence. Optional document generators use `docs/requirements.txt` and explicit new output paths; see `docs/planning/imported-materials.md` and `presentations/poster/README.md`.
+The original demo and its tests were removed during cleanup. Current tests cover baseline filter conformance; do not report old demo/CI checks as passing/current evidence. Optional document generators use `docs/requirements.txt` and explicit new output paths; see `docs/planning/imported-materials.md` and `presentations/poster/README.md`.
 
 Use Python 3.10 or newer; prefer the repository's existing `.venv`. Install only when needed with `python -m pip install -e .`. Dependencies/build settings belong in `pyproject.toml`.
 
@@ -68,10 +68,10 @@ From the repository root, with that environment active and the corresponding sou
 
 ```bash
 python -m unittest discover -s tests -v
-python -m semg_vr.demo --config configs/demo.json --output results/<new-run-id>
+python -m semg_vr.models.frozen_cnn models/checkpoints/og_fine_tune.h5
 ```
 
-Replace `<new-run-id>` with an unused directory name. The demo refuses to overwrite earlier runs and writes `samples.csv`, `metrics.json`, and `manifest.json`. It demonstrates synthetic force tracking, not real sensor acquisition, a trained model, or VR. CI is configured for Python 3.10, 3.12, and 3.14; inspect the workflow for current details.
+The CNN command requires the local ignored model and the Python 3.10 / TensorFlow 2.12.0 baseline environment. It checks loading and synthetic feature extraction, not force prediction or sensor acquisition. The standard-library filter tests do not require TensorFlow. CI is configured for Python 3.10, 3.12, and 3.14 but still references removed demo commands; inspect the workflow for current details.
 
 Run checks relevant to the change. Documentation-only edits normally need path/link review and `git diff --check`, not the full code suite. Missing tests or zero discovered tests are not evidence of passing behavior. Report what actually ran; distinguish automated verification from checks requiring hardware, VR, or LaTeX.
 
