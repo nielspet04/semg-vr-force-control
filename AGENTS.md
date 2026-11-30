@@ -4,7 +4,7 @@
 
 This repository supports the thesis **Training and Personalized Calibration for sEMG-Based Force Control in Virtual Reality**. The two central questions concern learning through repeated practice with real-time feedback, and improved force prediction through personal dynamometer-based calibration.
 
-The initial repository is a research scaffold. The original ML pipeline and VR application still need importing; folder names and draft protocols do not establish a working implementation or an approved study. Update this description when that changes.
+The working checkout is `~/Documents/semg-vr-force-control`; the previous Thesis folder is an archive. Selected materials are indexed in `docs/migration/README.md`. Research PDFs/university handouts and private transcripts are local-only and ignored. The initial repository is a research scaffold. The original ML pipeline and VR application still need importing; folder names and draft protocols do not establish a working implementation or an approved study. Update this description when that changes.
 
 ## Find context without scanning everything
 
@@ -14,7 +14,7 @@ The initial repository is a research scaffold. The original ML pipeline and VR a
 4. Check for a more specific `AGENTS.md` along the path being edited and follow it within its scope.
 5. Treat this map as routing guidance, not proof that a file exists. Check the target and Git status if a referenced file is missing. Preserve user deletions; do not restore a file merely because an older README mentions it.
 
-Avoid recursive full-workspace listings and bulk reads of papers, transcripts, data, checkpoints, results, or environments. The parent thesis workspace contains separate source documents; do not automatically ingest, move, or publish them.
+Avoid recursive full-workspace listings and bulk reads of papers, transcripts, data, checkpoints, results, or environments. The original Thesis archive contains remaining source documents; do not automatically ingest, move, or publish them. Migration does not authorize uploading ignored reference PDFs or transcripts.
 
 ## Folder map
 
@@ -36,7 +36,7 @@ Avoid recursive full-workspace listings and bulk reads of papers, transcripts, d
 | `data/` | Ignored raw, interim, processed, external, and private working data |
 | `models/` | Model cards/metadata; `checkpoints/` contains ignored weights |
 | `results/` | Ignored generated artifacts in a new directory per run |
-| `docs/` | Technical/research documentation; task-specific entry points below |
+| `docs/` | Technical/research documentation; `assignment/` holds authored assignment files, `migration/` the import inventory, `local-reference/` ignored university PDFs |
 | `literature/` | Canonical `references.bib`, `reading-matrix.csv`, `search-log.md`, and `notes/`; local PDFs ignored |
 | `ideas/` | Proposals and optional extensions, with evidence and decision status |
 | `lab-notebook/daily/`, `lab-notebook/meetings/` | Dated technical notes, agendas, decisions, actions |
@@ -53,11 +53,14 @@ Avoid recursive full-workspace listings and bulk reads of papers, transcripts, d
 - **Study or analysis:** `docs/study/design.md`, `docs/study/analysis-plan.md`, and `docs/study/session-checklist.md`. Keep proposals labeled draft and distinguish calibration accuracy from practice performance.
 - **Literature:** `literature/README.md`, the bibliography, and relevant paper notes. Verify sources before adding claims or citations.
 - **Writing:** `writing/README.md` and the relevant chapter. `main.tex` is a structural starter, not the official programme template.
+- **Migrated documents:** `docs/migration/README.md`, `docs/assignment/README.md`, `docs/planning/imported-materials.md`, and `presentations/midterm/preparation.md`. Earlier discussion context is in `lab-notebook/meetings/2026-11-30-prior-discussions-summary.md`.
 - **Planning or decisions:** `docs/planning/roadmap.md`, `docs/decisions/README.md`, and relevant experiment/meeting records.
 - **Data or reproduction:** read `docs/data-management.md`, `docs/data-dictionary.md`, or `docs/reproducibility.md` if present. The essential constraints below apply even when those files are absent.
 - **Setup or contribution:** `docs/setup.md` if present, `CONTRIBUTING.md`, and the actual `.github/workflows/ci.yml`.
 
 ## Commands and verification
+
+The original demo and tests were removed during cleanup. The commands below describe the earlier scaffold and apply only if the corresponding implementation is reintroduced. Do not report the old CI configuration as passing/current evidence. Optional document generators use `docs/requirements.txt` and explicit new output paths; see `docs/planning/imported-materials.md` and `presentations/poster/README.md`.
 
 Use Python 3.10 or newer; prefer the repository's existing `.venv`. Install only when needed with `python -m pip install -e .`. Dependencies/build settings belong in `pyproject.toml`.
 

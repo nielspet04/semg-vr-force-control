@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,top=1.25cm,bottom=1.15cm,left=1.45cm,right=1.45cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfgantt}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{kuleuvenblue}{HTML}{116E8A}
+\definecolor{lightblue}{HTML}{DCEEF4}
+\definecolor{darktext}{HTML}{243746}
+\definecolor{ganttblue}{HTML}{2D7FB8}
+\definecolor{ganttteal}{HTML}{2A9D8F}
+\definecolor{ganttorange}{HTML}{E9903A}
+\definecolor{ganttgreen}{HTML}{6A994E}
+\definecolor{ganttpurple}{HTML}{7A5195}
+
+\color{darktext}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlist[itemize]{leftmargin=1.35em,itemsep=0.6pt,topsep=1.5pt,parsep=0pt}
+\pagestyle{empty}
+
+\newcommand{\sectiontitle}[1]{%
+  \vspace{2pt}%
+  {\color{kuleuvenblue}\large\bfseries #1}\par
+  \vspace{1pt}\color{darktext}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\color{kuleuvenblue}\LARGE\bfseries Training and Personalized Calibration for\\[-1pt]
+  sEMG-Based Force Control in Virtual Reality}\par
+  \vspace{4pt}
+  {\large\bfseries Description of the assignment}\par
+  \vspace{3pt}
+  Niels Peters \quad\textbullet\quad Emiel Digneffe\\
+  Supervisors: Prof. Dr. Maria Torres Vega and Ir. Mohammad Javad Sameri
+  \hfill 3 November 2026
+\end{center}
+
+\vspace{-2pt}
+\sectiontitle{Positioning of the thesis}
+Virtual reality systems increasingly use optical hand tracking to enable natural interaction without conventional controllers. Although these systems detect hand position and gestures, they generally cannot determine how much force a user intends to apply. Surface electromyography (sEMG) offers a potential solution by measuring forearm muscle activity and using these signals to estimate force. A previous thesis developed a machine-learning pipeline that combines sEMG-based force prediction with hand tracking in a virtual environment. Initial testing nevertheless showed substantial differences between users: calibration is user-dependent, and users may struggle to understand their muscle activation or maintain a requested force level.
+
+This thesis will develop a virtual reality prototype to evaluate the user experience of sEMG-based force measurement and real-time visual feedback. The prototype will build on the existing force-prediction pipeline and improve user-specific calibration by integrating live force measurements from a digital dynamometer. A user study will assess perceived control and examine whether repeated practice helps participants reach and maintain target force levels across different VR tasks.
+
+\sectiontitle{Research questions}
+\textbf{Main question:} To what extent does repeated practice with real-time feedback improve a user's ability to reach and maintain target force levels using sEMG-based force control in virtual reality?\\
+\textbf{Supporting question:} Does user-specific calibration using live force measurements improve the consistency and accuracy of sEMG-based force prediction compared with the existing calibration procedure?
+
+\sectiontitle{Objectives}
+\begin{itemize}
+  \item Study the state of the art in sEMG force estimation, calibration, user training, feedback and fatigue.
+  \item Reproduce and evaluate the existing force-prediction pipeline and VR application as a baseline for the prototype.
+  \item Refine user-specific calibration by integrating live force measurements from a digital dynamometer into the existing prediction pipeline.
+  \item Develop a VR prototype with real-time visual force feedback and tasks that require comparable gestures and muscle control.
+  \item Conduct a user study with consistent wristband placement and a protocol that accounts for fatigue and session duration.
+  \item Evaluate performance using target error, time within the target range, force stability and task completion time, and assess the user experience through perceived control.
+\end{itemize}
+
+\sectiontitle{Topics for Discussion}
+Define repeated practice for the user study, including the number and timing of trials and how to assess improvement. Review the calibration procedure together, including how to collect and use the dynamometer measurements.
+
+\sectiontitle{Planning and milestones}
+\vspace{-3pt}
+\begin{center}
+\begin{ganttchart}[
+  x unit=0.82cm,
+  y unit title=0.38cm,
+  y unit chart=0.38cm,
+  vgrid,
+  hgrid style/.style={draw=gray!20},
+  title/.style={fill=kuleuvenblue,draw=kuleuvenblue},
+  title label font=\scriptsize\bfseries\color{white},
+  bar label font=\scriptsize,
+  bar label node/.append style={text width=5.1cm,align=right},
+  bar height=0.56,
+  group height=0.45,
+  milestone label font=\scriptsize,
+  milestone height=0.45
+]{1}{8}
+  \gantttitle{Nov}{1}
+  \gantttitle{Dec}{1}
+  \gantttitle{Jan}{1}
+  \gantttitle{Feb}{1}
+  \gantttitle{Mar}{1}
+  \gantttitle{Apr}{1}
+  \gantttitle{May}{1}
+  \gantttitle{Jun}{1}\\
+  \ganttbar[bar/.append style={fill=ganttblue}]{Literature, scope and baseline}{1}{2}\\
+  \ganttbar[bar/.append style={fill=ganttorange}]{Dynamometer and calibration integration}{1}{3}\\
+  \ganttbar[bar/.append style={fill=ganttteal}]{VR tasks and feedback}{3}{4}\\
+  \ganttbar[bar/.append style={fill=ganttpurple}]{Protocol, ethics and pilot}{2}{5}\\
+  \ganttbar[bar/.append style={fill=ganttgreen}]{User study and data collection}{5}{6}\\
+  \ganttbar[bar/.append style={fill=ganttorange}]{Analysis and interpretation}{6}{7}\\
+  \ganttbar[bar/.append style={fill=ganttblue}]{Writing and supervisor feedback}{2}{7}\\
+  \ganttmilestone{Assignment description}{1}\\
+  \ganttmilestone{Poster/abstract}{7}\\
+  \ganttmilestone{Thesis submission}{7}\\
+  \ganttmilestone{Defence}{8}
+\end{ganttchart}
+\end{center}
+
+\vspace{-5pt}
+{\footnotesize\textbf{Key dependencies:} Calibration and VR tasks precede pilot testing; ethics approval precedes the user study; data collection precedes final analysis. Hard deadlines: assignment description 13 Nov. 2026, poster/abstract/title 7 May 2027, thesis 20 May 2027, defence 24--25 June 2027.}
+
+\end{document}
