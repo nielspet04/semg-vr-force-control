@@ -4,7 +4,7 @@
 
 This repository supports the thesis **Training and Personalized Calibration for sEMG-Based Force Control in Virtual Reality**. The two central questions concern learning through repeated practice with real-time feedback, and improved force prediction through personal dynamometer-based calibration.
 
-The initial repository is a research scaffold. The original ML pipeline and VR application still need importing; folder names and draft protocols do not establish a working implementation or an approved study. Update this description when that changes.
+The repository contains the synthetic demo and an initial frozen baseline CNN loader (`src/semg_vr/models/frozen_cnn.py`). The complete original ML pipeline and VR application still need importing; folder names and draft protocols do not establish a working implementation or an approved study. Update this description when that changes.
 
 ## Find context without scanning everything
 

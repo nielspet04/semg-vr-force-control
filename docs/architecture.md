@@ -1,6 +1,6 @@
 # Architecture — proposed integration boundaries
 
-Only the synthetic demo and initial metrics currently run. The diagram describes the intended architecture, subject to verification against the previous thesis code.
+The synthetic demo, initial metrics and a standalone frozen baseline CNN loader are implemented. The complete recording, training and VR pipeline remains to be integrated. The diagram describes the intended architecture, subject to verification against the previous thesis code.
 
 ```mermaid
 flowchart LR

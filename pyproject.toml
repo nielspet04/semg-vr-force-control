@@ -10,6 +10,9 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
+[project.optional-dependencies]
+baseline = ["tensorflow==2.12.0"]
+
 [project.scripts]
 semg-vr-demo = "semg_vr.demo:main"
 
