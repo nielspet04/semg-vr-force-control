@@ -1,5 +1,12 @@
 # Agent guide
 
+## Code changes require explicit permission
+
+- Never create, edit, delete, rename, or otherwise change code unless the user explicitly authorizes the agent to make those changes. This includes source files, tests, scripts, notebook code, and implementation-related configuration; do not apply changes indirectly through tools, generators, formatters, or other agents.
+- By default, provide implementation instructions for the user to carry out themselves. Include the exact file paths, complete code for new files, exact replacement blocks or patches for existing files, any required dependency/configuration changes, and the commands and checks needed to implement and verify the result. Present these in the response without applying them.
+- A request for help, a proposed feature, a bug report, or a general request to fix or implement something does not by itself authorize editing code. Permission must explicitly allow the agent to modify the relevant files; apply it only within the authorized scope.
+- Reading files, reviewing code, and running checks that do not change code are allowed. Documentation edits may be made when requested, including updates to this guide.
+
 ## Purpose and project state
 
 This repository supports the thesis **Training and Personalized Calibration for sEMG-Based Force Control in Virtual Reality**. The two central questions concern learning through repeated practice with real-time feedback, and improved force prediction through personal dynamometer-based calibration.
