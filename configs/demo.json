@@ -1,0 +1,11 @@
+{
+  "description": "Synthetic plumbing demonstration; values are not study settings",
+  "seed": 42,
+  "sample_rate_hz": 50,
+  "duration_s": 10,
+  "target_force_n": 10,
+  "noise_std_n": 1.2,
+  "initial_bias_n": 3,
+  "settling_time_s": 2,
+  "tolerance_n": 1
+}

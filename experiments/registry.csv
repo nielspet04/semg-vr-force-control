@@ -1,0 +1,2 @@
+experiment_id,run_id,data_kind,status,config_path,output_reference,record_path
+DEMO,demo-001,synthetic,example-not-yet-run,configs/demo.json,results/demo-001,experiments/README.md
