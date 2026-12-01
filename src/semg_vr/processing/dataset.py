@@ -14,10 +14,9 @@ from semg_vr.processing.force_alignment import (
     ForceCoverageError, ForceSeries, normalize_force,
 )
 
-RATE = 500
-WINDOW = 100
-HOP = 50
-WARMUP = 5000
+from semg_vr.processing.streaming_windows import (
+    EMGWindowProcessor, RATE, WINDOW, HOP, WARMUP,
+)
 
 
 def require(condition, message):
@@ -126,7 +125,7 @@ def load_emg(session, metadata):
         np.isfinite(data["receive_time_s"]).all(),
         "Non-finite EMG receive timestamps",
     )
-    return raw, float(times[0])
+    return raw, times, data["sequence"]
 
 
 def load_blocks(path):
@@ -177,7 +176,7 @@ def build_dataset(session_directory, preprocessing_path):
     reference = float(metadata["reference_n"])
     normalize_force(0.0, zero, reference)
 
-    raw, origin = load_emg(session, metadata)
+    raw, times, sequences = load_emg(session, metadata)
     blocks = load_blocks(session / "events.csv")
     with (session / "force.csv").open(newline="", encoding="utf-8") as stream:
         force_rows = list(csv.DictReader(stream))
@@ -195,21 +194,18 @@ def build_dataset(session_directory, preprocessing_path):
         [row["valid"] == "1" for row in force_rows],
     )
 
-    filters = baseline_biquad.make_baseline_filters()
-    filtered = np.empty_like(raw)
-    for index, sample in enumerate(raw):
-        for channel in range(8):
-            value = float(sample[channel])
-            for filter_ in filters:
-                value = filter_.process(value, channel)
-            filtered[index, channel] = value
-
+    processor = EMGWindowProcessor(preprocessing["preprocessing_id"])
     windows, means, labels = [], [], []
     starts, ends, block_ids, splits = [], [], [], []
     rejected = []
-    for index in range(WARMUP, len(raw) - WINDOW + 1, HOP):
-        start = origin + index / RATE
-        end = origin + (index + WINDOW) / RATE
+    for sequence, timestamp, sample in zip(sequences, times, raw):
+        candidate = processor.push(
+            int(sequence), float(timestamp), sample
+        )
+        if candidate is None:
+            continue
+        start = candidate.start_s
+        end = candidate.end_s
         matches = [
             block for block in blocks
             if block["start_s"] <= start and end <= block["end_s"]
@@ -227,7 +223,7 @@ def build_dataset(session_directory, preprocessing_path):
             rejected.append({"start_s": start, "end_s": end, "reason": reason})
             continue
 
-        window = filtered[index:index + WINDOW].T[:, :, None].astype(np.float32)
+        window = candidate.tensor
         require(np.isfinite(window).all(), "Non-finite filtered CNN input")
         windows.append(window)
         means.append(mean)
@@ -256,7 +252,7 @@ def build_dataset(session_directory, preprocessing_path):
     }
     inputs = ["metadata.json", "force.csv", "events.csv", *metadata["emg_chunks"]]
     report = {
-        "builder_version": 1,
+        "builder_version": 2,
         "alignment": {
             "method": "linear_interpolation_time_weighted_mean",
             "max_gap_s": 0.2,
