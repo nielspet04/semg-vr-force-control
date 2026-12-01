@@ -78,7 +78,7 @@ python -m unittest discover -s tests -v
 python -m semg_vr.models.frozen_cnn models/checkpoints/og_fine_tune.h5
 ```
 
-The CNN command requires the local ignored model and the Python 3.10 / TensorFlow 2.12.0 baseline environment. It checks loading and synthetic feature extraction, not force prediction or sensor acquisition. The standard-library filter tests do not require TensorFlow. CI is configured for Python 3.10, 3.12, and 3.14 but still references removed demo commands; inspect the workflow for current details.
+The CNN command requires the local ignored model and the Python 3.10 / TensorFlow 2.12.0 baseline environment. It checks loading and synthetic feature extraction, not force prediction or sensor acquisition. The standard-library filter tests do not require TensorFlow. CI installs the training extra on Python 3.10 and 3.12 and checks the tests, installed demo help, and synthetic recording/preprocessing. Actual-CNN tests require local weights and run separately from public CI. The `semg-vr-demo` command now invokes `semg_vr.models.bundle_demo`, not the removed starter demo.
 
 Run checks relevant to the change. Documentation-only edits normally need path/link review and `git diff --check`, not the full code suite. Missing tests or zero discovered tests are not evidence of passing behavior. Report what actually ran; distinguish automated verification from checks requiring hardware, VR, or LaTeX.
 

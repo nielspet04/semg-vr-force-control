@@ -26,6 +26,12 @@ The first command requires Python 3.10 to be installed and registered with the
 Python launcher. An existing compatible environment can also run the loader
 by setting `$env:PYTHONPATH` to the repository's `src` directory.
 
+After installation, `semg-vr-demo` invokes `semg_vr.models.bundle_demo` with the
+same arguments shown below. This replaces the removed starter demo entry point.
+Public CI uses Python 3.10/3.12 with the training extra, tests the installed
+command's help and synthetic recording/preprocessing, and skips actual-CNN
+checks because the private local weights are unavailable there.
+
 The command checks loading, shapes, frozen weights, and finite/repeatable
 features on synthetic inputs. It does not validate preprocessing or force
 prediction accuracy. A personal MLP, persistence and prediction are now supplied
