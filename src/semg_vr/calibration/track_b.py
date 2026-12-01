@@ -243,6 +243,8 @@ def main():
     parser.add_argument("--session-id", required=True)
     parser.add_argument("--cnn", type=Path, required=True)
     parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--bundle-root", type=Path,
+                        help="Save a unique model bundle under this ignored/private directory")
     args = parser.parse_args()
 
     checked = load_track_b(
@@ -272,6 +274,11 @@ def main():
         features, expected_participant_id=args.participant,
     )
 
+    bundle_path = None
+    if args.bundle_root is not None:
+        from semg_vr.models.bundle import create_bundle, save_bundle
+        bundle_path = save_bundle(create_bundle(candidate), args.bundle_root)
+
     print(json.dumps({
         "synthetic": checked.dataset.synthetic,
         "feature_shape": list(features.features.shape),
@@ -288,7 +295,8 @@ def main():
             if checked.dataset.synthetic
             else "Validation-block results for this recording only."
         ),
-        "artifacts_saved": False,
+        "artifacts_saved": bundle_path is not None,
+        "bundle_path": str(bundle_path.resolve()) if bundle_path else None,
     }, indent=2, allow_nan=False))
 
 

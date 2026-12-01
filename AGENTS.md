@@ -11,7 +11,7 @@
 
 This repository supports the thesis **Training and Personalized Calibration for sEMG-Based Force Control in Virtual Reality**. The two central questions concern learning through repeated practice with real-time feedback, and improved force prediction through personal dynamometer-based calibration.
 
-Selected materials from the previous Thesis archive are indexed in `docs/migration/README.md`. Research PDFs/university handouts and private transcripts are local-only and ignored. The repository contains an initial frozen baseline CNN loader (`src/semg_vr/models/frozen_cnn.py`) and the baseline biquad filters with a synthetic conformance fixture (`src/semg_vr/processing/baseline_biquad.py`, `tests/test_baseline_preprocessing.py`). The original synthetic demo and its tests were removed during cleanup. The complete original ML pipeline and VR application still need importing; folder names and draft protocols do not establish a working implementation or an approved study. Update this description when that changes.
+Selected materials from the previous Thesis archive are indexed in `docs/migration/README.md`. Research PDFs/university handouts and private transcripts are local-only and ignored. The repository supplies baseline filters, Track B synthetic processing/replay, validated calibration exports, frozen CNN features and a personal MLP. Versioned bundles and label-free prediction live in `src/semg_vr/models/`; see that README for `bundle_demo` and training commands. Real-device accuracy, VR integration and complete legacy reproduction remain pending; synthetic checks and draft protocols do not establish an approved study.
 
 ## Find context without scanning everything
 
@@ -67,7 +67,7 @@ Avoid recursive full-workspace listings and bulk reads of papers, transcripts, d
 
 ## Commands and verification
 
-The original demo and its tests were removed during cleanup. Current tests cover baseline filter conformance; do not report old demo/CI checks as passing/current evidence. Optional document generators use `docs/requirements.txt` and explicit new output paths; see `docs/planning/imported-materials.md` and `presentations/poster/README.md`.
+The original demo and its tests were removed during cleanup; do not report old demo/CI checks as passing/current evidence. Current tests include filters, Track B processing/loaders, frozen features, training and bundles. Use `src/semg_vr/models/README.md` for the separate synthetic `bundle_demo`. Optional document generators use `docs/requirements.txt` and explicit new output paths; see `docs/planning/imported-materials.md` and `presentations/poster/README.md`.
 
 Use Python 3.10 or newer; prefer the repository's existing `.venv`. Install only when needed with `python -m pip install -e .`. Dependencies/build settings belong in `pyproject.toml`.
 

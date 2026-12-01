@@ -3,12 +3,10 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import dataclass
-import platform
+from dataclasses import asdict, dataclass
 import warnings
 
 import numpy as np
-import sklearn
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import StandardScaler
@@ -16,6 +14,7 @@ from threadpoolctl import threadpool_limits
 
 from semg_vr.calibration.dataset import validate_dataset
 from semg_vr.models.feature_extraction import FeatureDataset
+from semg_vr.models.runtime import dependency_versions
 
 
 @dataclass(frozen=True)
@@ -248,6 +247,15 @@ def train_candidate(
         "provenance": deepcopy(data.provenance),
         "dataset_validation_report": deepcopy(feature_data.validation_report),
         "accepted_input_indices": list(feature_data.accepted_indices),
+        "blocks": [asdict(block) for block in data.blocks],
+        "rows": [
+            {
+                **asdict(row),
+                "start_s": float(interval[0]),
+                "end_s": float(interval[1]),
+            }
+            for row, interval in zip(data.rows, data.intervals_s)
+        ],
         "optimizer_iterations": int(mlp.n_iter_),
         "converged": not any(
             issubclass(item.category, ConvergenceWarning) for item in caught
@@ -259,11 +267,7 @@ def train_candidate(
             }
             for item in caught
         ],
-        "dependencies": {
-            "python": platform.python_version(),
-            "numpy": np.__version__,
-            "scikit-learn": sklearn.__version__,
-        },
+        "dependencies": dependency_versions(),
     }
 
     return TrainingCandidate(mlp, scaler, metrics, metadata)
