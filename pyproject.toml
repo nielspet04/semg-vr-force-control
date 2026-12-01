@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Research tooling for sEMG-based force control in virtual reality"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["numpy>=1.23.5,<3"]
 
 [project.optional-dependencies]
 baseline = ["tensorflow==2.12.0"]
