@@ -12,6 +12,7 @@ dependencies = ["numpy>=1.23.5,<3"]
 
 [project.optional-dependencies]
 baseline = ["tensorflow==2.12.0"]
+training = ["scikit-learn==1.5.2", "threadpoolctl>=3.1,<4"]
 
 [project.scripts]
 semg-vr-demo = "semg_vr.demo:main"
