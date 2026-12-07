@@ -2,6 +2,8 @@
 
 `references.bib` is the canonical bibliography for the thesis. `reading-matrix.csv` tracks evidence you have actually checked; `search-log.md` makes searches traceable. Create one note per paper in `notes/` using [the paper template](../templates/paper.md).
 
+The focused [sEMG force-control literature review](review-2026-12-04/README.md) contains the English synthesis, a 40-source evidence matrix, search records and Word/ZIP exports. Its standalone bibliography complements the canonical bibliography above.
+
 Suggested research themes:
 
 - sEMG force regression and existing baseline methods.
