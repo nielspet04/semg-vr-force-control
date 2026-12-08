@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>From muscle to force</title>
+  <link rel="stylesheet" href="/demo.css">
+  <script defer src="/demo.js"></script>
+</head>
+<body>
+  <main class="stage">
+    <header class="top">
+      <h1>From muscle to force</h1>
+      <button id="fullscreen" class="quiet" type="button">Full screen</button>
+    </header>
+
+    <div class="source-bar">
+      <nav class="modes" aria-label="Signal source">
+        <button id="replay-mode" type="button" aria-pressed="true">Model replay</button>
+        <button id="band-mode" type="button" aria-pressed="false">Live band</button>
+      </nav>
+      <p class="status" id="status" role="status" data-state="waiting">Loading recording</p>
+    </div>
+
+    <section id="replay" aria-label="Synthetic model replay">
+      <div class="pipeline" aria-label="Model pipeline">
+        <div><strong>8 EMG channels</strong><span>500 samples/s</span></div>
+        <div><strong>Filter &amp; window</strong><span>200 ms of EMG</span></div>
+        <div><strong>Frozen CNN</strong><span>1,024 features</span></div>
+        <div class="personal-model"><strong>Scaler + MLP</strong><span>Fitted during calibration</span></div>
+        <div><strong>Force estimate</strong><span>Newtons</span></div>
+      </div>
+
+      <div class="plots replay-plots">
+        <section class="panel">
+          <div class="panel-head">
+            <div><h2>Incoming EMG</h2><p>Synthetic recording · amplitude auto-scaled</p></div>
+          </div>
+          <canvas id="replay-emg" role="img" aria-label="Eight channels of recorded synthetic EMG over the last three seconds"></canvas>
+        </section>
+        <section class="panel force-panel">
+          <div class="panel-head">
+            <div><h2>Estimated grip force</h2><p>Real CNN and MLP · synthetic input</p></div>
+            <div class="readout">
+              <output id="force-value">—</output><span> N</span>
+              <small id="reference-value" hidden></small>
+            </div>
+          </div>
+          <div class="force-visuals">
+            <div class="force-history">
+              <canvas id="force-plot" role="img" aria-label="Predicted grip force and optional synthetic reference in newtons over time"></canvas>
+              <div class="legend">
+                <span class="predicted-line">Prediction</span>
+                <span class="reference-line" id="reference-key" hidden>Synthetic reference</span>
+              </div>
+            </div>
+            <figure class="grip-figure">
+              <canvas id="replay-grip" role="img" aria-label="Illustrated hand squeezing the dynamometer as estimated grip force rises"></canvas>
+              <figcaption>Estimated grip</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+
+      <div class="transport">
+        <button id="play" class="primary" type="button" disabled>Play replay</button>
+        <button id="restart" type="button" disabled>Restart</button>
+        <button id="reveal" type="button" aria-pressed="false" disabled>Reveal reference</button>
+        <span id="replay-clock" class="clock">0.0 s</span>
+      </div>
+      <div class="calibration">
+        <div><h2>Calibration</h2><p id="calibration-fit">Paired synthetic EMG and force</p></div>
+        <div><h2>Replay</h2><p>Separate synthetic trial. Force reference stays outside the model.</p></div>
+      </div>
+    </section>
+
+    <section id="live" aria-label="Live MindRove band" hidden>
+      <div class="plots live-plots">
+        <section class="panel">
+          <div class="panel-head">
+            <div><h2>Incoming EMG</h2><p>MindRove armband · amplitude auto-scaled</p></div>
+          </div>
+          <canvas id="live-emg" role="img" aria-label="Eight channels of live EMG over the last three seconds"></canvas>
+        </section>
+        <section class="panel activity">
+          <div><h2>Muscle activity</h2><p>EMG RMS over 200 ms</p></div>
+          <div class="activity-visuals">
+            <div>
+              <div class="activity-readout"><output id="activity-value">—</output><span>µV RMS</span></div>
+              <div class="meter" aria-hidden="true"><div id="activity-fill"></div></div>
+            </div>
+            <figure class="grip-figure">
+              <canvas id="band-grip" role="img" aria-label="Illustrated hand squeezing the dynamometer as muscle activity rises"></canvas>
+              <figcaption>Activity illustration</figcaption>
+            </figure>
+          </div>
+          <p>Open your hand, then squeeze.</p>
+        </section>
+      </div>
+      <div class="transport">
+        <button id="connect" class="primary" type="button">Connect band</button>
+        <button id="disconnect" type="button" disabled>Disconnect</button>
+      </div>
+      <p class="calibration band-note">Force calibration requires paired EMG and dynamometer readings.</p>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+</body>
+</html>
