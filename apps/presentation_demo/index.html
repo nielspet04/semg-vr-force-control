@@ -6,6 +6,13 @@
   <meta name="theme-color" content="#f7f6f2">
   <title>From muscle to force</title>
   <link rel="stylesheet" href="/demo.css">
+  <style>
+    #live-emg { height: clamp(320px, 51vh, 500px); }
+    #band-range { font: inherit; max-width: 100%; }
+    @media (min-width: 851px) {
+      #live .live-plots { grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); }
+    }
+  </style>
   <script defer src="/demo.js"></script>
 </head>
 <body>
@@ -79,9 +86,18 @@
       <div class="plots live-plots">
         <section class="panel">
           <div class="panel-head">
-            <div><h2>Incoming EMG</h2><p>MindRove armband · amplitude auto-scaled</p></div>
+            <div><h2>Live EMG waveforms</h2><p id="band-scale">Centered voltage · ±100 µV per channel</p></div>
+            <select id="band-range" aria-label="Waveform voltage range">
+              <option value="0">Reference range</option>
+              <option value="25">±25 µV</option>
+              <option value="50">±50 µV</option>
+              <option value="100">±100 µV</option>
+              <option value="250">±250 µV</option>
+              <option value="500">±500 µV</option>
+              <option value="1000">±1000 µV</option>
+            </select>
           </div>
-          <canvas id="live-emg" role="img" aria-label="Eight channels of live EMG over the last three seconds"></canvas>
+          <canvas id="live-emg" role="img" aria-label="Eight centered EMG voltage waveforms over the last two seconds"></canvas>
         </section>
         <section class="panel activity">
           <div><h2>Muscle activity</h2><p>EMG RMS over 200 ms</p></div>
@@ -95,12 +111,14 @@
               <figcaption>Activity illustration</figcaption>
             </figure>
           </div>
-          <p>Open your hand, then squeeze.</p>
+          <p id="band-reference" aria-live="polite">Relax your hand and select Set rest.</p>
         </section>
       </div>
       <div class="transport">
         <button id="connect" class="primary" type="button">Connect band</button>
         <button id="disconnect" type="button" disabled>Disconnect</button>
+        <button id="set-rest" type="button" disabled>Set rest</button>
+        <button id="set-squeeze" type="button" disabled>Set squeeze</button>
       </div>
       <p class="calibration band-note">Force calibration requires paired EMG and dynamometer readings.</p>
     </section>

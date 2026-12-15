@@ -1,6 +1,9 @@
 const byId = (id) => document.getElementById(id);
 const replay = { info: null, elapsed: 0, anchor: null, pending: false, next: 0, version: 0, points: [], grip: 0 };
-const band = { connected: false, busy: false, rows: [], timer: null, activityLevel: 0, grip: 0 };
+const band = {
+  connected: false, busy: false, rows: [], timer: null,
+  activityLevel: 0, grip: 0, rms: null, rest: null, squeeze: null, plotMax: 100,
+};
 const theme = getComputedStyle(document.documentElement);
 const color = (name) => theme.getPropertyValue(name).trim();
 const palette = {
@@ -118,26 +121,63 @@ function syncBandControls() {
   byId("disconnect").disabled = !band.connected || band.busy;
   byId("replay-mode").disabled = band.busy;
   byId("band-mode").disabled = band.busy;
+  byId("set-rest").disabled = !band.connected || band.busy || band.rms === null;
+  byId("set-squeeze").disabled = byId("set-rest").disabled || band.rest === null;
+}
+
+function channelRms(rows) {
+  return Array.from({ length: 8 }, (_, channel) => {
+    const mean = rows.reduce((sum, row) => sum + row.values[channel], 0) / rows.length;
+    return Math.sqrt(rows.reduce((sum, row) => sum + (row.values[channel] - mean) ** 2, 0) / rows.length);
+  });
+}
+
+function livePlotRange() {
+  return Number(byId("band-range").value) || band.plotMax;
+}
+
+function showLivePlotRange() {
+  byId("band-scale").textContent = `Centered voltage · ±${livePlotRange()} µV per channel`;
 }
 
 function showActivity() {
   const end = band.rows.at(-1)?.time;
   const recent = band.rows.filter((row) => row.time > end - 0.2);
-  if (recent.length < 2) {
-    band.activityLevel = 0;
-    byId("activity-value").textContent = "—";
-    byId("activity-fill").style.width = "0%";
+  const channels = recent.length >= 75 ? channelRms(recent) : null;
+  band.rms = channels && Math.sqrt(channels.reduce((sum, rms) => sum + rms ** 2, 0) / 8);
+  band.activityLevel = 0;
+  if (band.rms !== null && band.squeeze !== null) {
+    const fraction = (band.rms - band.rest) / (band.squeeze - band.rest);
+    band.activityLevel = Math.max(0, Math.min(1, fraction));
+  }
+  byId("activity-value").textContent = band.rms?.toFixed(1) ?? "—";
+  byId("activity-fill").style.width = `${100 * band.activityLevel}%`;
+  showLivePlotRange();
+  syncBandControls();
+}
+
+function setRest() {
+  if (band.rms === null) return;
+  band.rest = band.rms;
+  band.squeeze = null;
+  band.plotMax = 100;
+  byId("band-reference").textContent = "Rest set. Hold a steady squeeze and select Set squeeze.";
+  showActivity();
+}
+
+function setSqueeze() {
+  if (band.rms === null || band.rest === null) return;
+  if (band.rms - band.rest < Math.max(0.1, 0.15 * band.rest)) {
+    byId("band-reference").textContent = "Squeeze was too close to rest. Hold a steady squeeze and try again.";
     return;
   }
-  let variance = 0;
-  for (let channel = 0; channel < 8; channel += 1) {
-    const mean = recent.reduce((sum, row) => sum + row.values[channel], 0) / recent.length;
-    variance += recent.reduce((sum, row) => sum + (row.values[channel] - mean) ** 2, 0) / recent.length;
-  }
-  const rms = Math.sqrt(variance / 8);
-  band.activityLevel = Math.min(1, Math.log1p(rms) / Math.log1p(1000));
-  byId("activity-value").textContent = rms.toFixed(1);
-  byId("activity-fill").style.width = `${100 * band.activityLevel}%`;
+  const end = band.rows.at(-1).time;
+  const recent = band.rows.filter((row) => row.time > end - 0.2);
+  const peakRms = Math.max(...channelRms(recent));
+  band.squeeze = band.rms;
+  band.plotMax = Math.max(10, Math.ceil(peakRms * 4 / 10) * 10);
+  byId("band-reference").textContent = "Activity bar runs from rest to your reference squeeze.";
+  showActivity();
 }
 
 async function pollBand() {
@@ -192,6 +232,10 @@ async function disconnectBand() {
   band.connected = false;
   band.busy = true;
   band.rows = [];
+  band.rest = null;
+  band.squeeze = null;
+  band.plotMax = 100;
+  byId("band-reference").textContent = "Relax your hand and select Set rest.";
   window.clearTimeout(band.timer);
   showActivity();
   syncBandControls();
@@ -346,6 +390,60 @@ function line(ctx, x1, y1, x2, y2, color) {
   ctx.stroke();
 }
 
+function drawLiveEmg() {
+  const surface = chart("live-emg");
+  if (!surface) return;
+  const { ctx, width, height } = surface;
+  const left = 43;
+  const right = width - 8;
+  const top = 4;
+  const bottom = height - 23;
+  if (right <= left || bottom <= top) return;
+
+  const lane = (bottom - top) / 8;
+  const end = band.rows.at(-1)?.time ?? 0;
+  const start = end - 2;
+  const rows = band.rows.filter((row) => row.time >= start);
+  const x = (time) => left + (time - start) * (right - left) / 2;
+  const scale = 0.43 * lane / livePlotRange();
+
+  ctx.fillStyle = palette.window;
+  for (let channel = 0; channel < 8; channel += 2) {
+    ctx.fillRect(left, top + channel * lane, right - left, lane);
+  }
+  ctx.fillStyle = palette.muted;
+  for (let tick = 0; tick <= 4; tick += 1) {
+    const position = x(start + tick * 0.5);
+    line(ctx, position, top, position, bottom, palette.grid);
+    ctx.textAlign = tick === 0 ? "left" : tick === 4 ? "right" : "center";
+    ctx.fillText(tick === 4 ? "Now" : `−${2 - tick * 0.5} s`, position, height - 5);
+  }
+  ctx.textAlign = "left";
+  for (let channel = 0; channel < 8; channel += 1) {
+    const center = top + (channel + 0.5) * lane;
+    line(ctx, left, center, right, center, palette.grid);
+    ctx.fillText(`CH ${channel + 1}`, 0, center + 4);
+    if (!rows.length) continue;
+
+    const mean = rows.reduce((sum, row) => sum + row.values[channel], 0) / rows.length;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left, center - 0.46 * lane, right - left, 0.92 * lane);
+    ctx.clip();
+    ctx.strokeStyle = palette.liveGrip;
+    ctx.beginPath();
+    let last = -Infinity;
+    for (const { time, values } of rows) {
+      const y = center - (values[channel] - mean) * scale;
+      if (time - last > 0.065) ctx.moveTo(x(time), y);
+      else ctx.lineTo(x(time), y);
+      last = time;
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
 function drawEmg(id, end, rows, highlight) {
   const surface = chart(id);
   if (!surface) return;
@@ -451,7 +549,7 @@ function frame(now) {
   if (elapsed < 32) return;
   lastDraw = now;
   if (mode === "live") {
-    drawEmg("live-emg", band.rows.at(-1)?.time || 0, band.rows, false);
+    drawLiveEmg();
     drawGrip("band-grip", band, band.activityLevel, elapsed, palette.liveGrip);
     return;
   }
@@ -498,6 +596,9 @@ byId("replay-mode").addEventListener("click", () => selectMode("replay"));
 byId("band-mode").addEventListener("click", () => selectMode("live"));
 byId("connect").addEventListener("click", connectBand);
 byId("disconnect").addEventListener("click", disconnectBand);
+byId("set-rest").addEventListener("click", setRest);
+byId("set-squeeze").addEventListener("click", setSqueeze);
+byId("band-range").addEventListener("change", showLivePlotRange);
 byId("fullscreen").addEventListener("click", async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
